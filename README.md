@@ -26,39 +26,43 @@ Follow these steps to get the pipeline up and running on your local machine.
 
 ### 1. Environment Configuration
 Create a `.env` file in the root directory to store your credentials securely. This prevents sensitive data from being pushed to version control:
-
 ```text
 DATABASE_URL=postgresql://postgres:password123@127.0.0.1:5432/crypto_db
 BINANCE_API_URL=[https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT](https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT)
 KAFKA_BROKER=127.0.0.1:9092
-    Note: Ensure your .env file is added to your .gitignore.
+```
+
+> **Note:** Ensure your `.env` file is added to your `.gitignore`.
+
 ### 2. Setup Infrastructure
 Start the Kafka, Zookeeper, and PostgreSQL services using Docker:
 
 ```bash
 docker compose up -d
-(If using a local PostgreSQL installation instead of Docker, ensure port 5432 is free and manually create the crypto_db database.)
+```
+*(If using a local PostgreSQL installation instead of Docker, ensure port 5432 is free and manually create the `crypto_db` database.)*
 
 ### 3. Install Dependencies
 Install the required libraries using the provided requirements file:
 
 ```bash
 pip install -r requirements.txt
+```
 
 ### 4. Execution Order
 Open three separate terminals (or a split terminal view) and run the scripts in the following order:
 
-Terminal 1: Start Data Ingestion (Producer)
-
+**Terminal 1: Start Data Ingestion (Producer)**
 ```bash
 python3 scripts/producer.py
+```
 
-Terminal 2: Start Data Processing (Consumer)
-
+**Terminal 2: Start Data Processing (Consumer)**
 ```bash
 python3 scripts/consumer.py
+```
 
-Terminal 3: Launch Visualization (Dashboard)
-
+**Terminal 3: Launch Visualization (Dashboard)**
 ```bash
 streamlit run app/dashboard.py
+```
